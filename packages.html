@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4fc7fa',
+            'primary-dark': '#3ab3e6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+    .menu-mobile { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .menu-mobile.active { max-height: 800px; }
+    
+    /* Dropdown Menu Styles */
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 240px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      margin-top: 10px;
+    }
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 12px 20px;
+      color: #333;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 15px;
+    }
+    .dropdown-menu a:first-child {
+      border-radius: 12px 12px 0 0;
+    }
+    .dropdown-menu a:last-child {
+      border-radius: 0 0 12px 12px;
+    }
+    .dropdown-menu a:hover {
+      background: #4fc7fa;
+      color: white;
+      padding-left: 25px;
+    }
+    .dropdown-menu a i {
+      margin-right: 8px;
+      width: 20px;
+    }
+    .dropdown-toggle::after {
+      content: '▼';
+      font-size: 10px;
+      margin-left: 5px;
+      transition: transform 0.3s;
+    }
+    .dropdown:hover .dropdown-toggle::after {
+      transform: rotate(180deg);
+    }
+    
+    /* Mobile Dropdown */
+    .mobile-dropdown-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: rgba(255,255,255,0.1);
+      margin: 0 10px;
+      border-radius: 8px;
+    }
+    .mobile-dropdown-content.active {
+      max-height: 500px;
+    }
+    .mobile-dropdown-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mobile-dropdown-toggle .arrow {
+      transition: transform 0.3s;
+    }
+    .mobile-dropdown-toggle.active .arrow {
+      transform: rotate(180deg);
+    }
+  </style>
+  <link rel="shortcut icon" href="assets/img/favicon-pantai.png" type="image/x-icon" />
+  <title>Paket Tour - Pantai Indonesia</title>
+</head>
+<body class="font-poppins">
+  <!-- Navbar -->
+  <nav class="bg-gradient-to-r from-primary to-primary-dark text-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 max-w-7xl">
+      <div class="flex justify-between items-center py-4">
+        <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
+          <i class="fa-solid fa-umbrella-beach"></i>
+          Pantai Indonesia
+        </a>
+        
+        <ul class="hidden lg:flex gap-6 items-center">
+          <li><a href="index.html" class="hover:text-white/80 transition-colors">Beranda</a></li>
+          <li><a href="about.html" class="hover:text-white/80 transition-colors">Tentang</a></li>
+          
+          <!-- Destinasi Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle hover:text-white/80 transition-all">Destinasi</a>
+            <div class="dropdown-menu">
+              <a href="destinations.html#kuta"><i class="fa-solid fa-umbrella-beach"></i> Pantai Kuta, Bali</a>
+              <a href="destinations.html#pink"><i class="fa-solid fa-water"></i> Pantai Pink, Lombok</a>
+              <a href="destinations.html#tanjung-tinggi"><i class="fa-solid fa-mountain"></i> Pantai Tanjung Tinggi</a>
+              <a href="destinations.html#ora"><i class="fa-solid fa-fish"></i> Pantai Ora, Maluku</a>
+              <a href="destinations.html#nihiwatu"><i class="fa-solid fa-sun"></i> Pantai Nihiwatu, Sumba</a>
+              <a href="destinations.html"><i class="fa-solid fa-map"></i> Lihat Semua Destinasi</a>
+            </div>
+          </li>
+          
+          <!-- Paket Wisata Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle font-semibold border-b-2 border-white">Paket Wisata</a>
+            <div class="dropdown-menu">
+              <a href="packages.html#basic"><i class="fa-solid fa-tag"></i> Paket Basic - Rp 150K</a>
+              <a href="packages.html#standard"><i class="fa-solid fa-star"></i> Paket Standard - Rp 300K</a>
+              <a href="packages.html#premium"><i class="fa-solid fa-crown"></i> Paket Premium - Rp 500K</a>
+              <a href="contact.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Paket Custom</a>
+            </div>
+          </li>
+          
+          <!-- Layanan Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle hover:text-white/80 transition-all">Layanan</a>
+            <div class="dropdown-menu">
+              <a href="index.html#service"><i class="fa-solid fa-concierge-bell"></i> Layanan Kami</a>
+              <a href="index.html#boking"><i class="fa-solid fa-calendar-check"></i> Booking Online</a>
+              <a href="payment.html"><i class="fa-solid fa-credit-card"></i> Pembayaran</a>
+              <a href="contact.html"><i class="fa-solid fa-headset"></i> Customer Service</a>
+            </div>
+          </li>
+          
+          <!-- Informasi Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle hover:text-white/80 transition-all">Informasi</a>
+            <div class="dropdown-menu">
+              <a href="gallery.html"><i class="fa-solid fa-images"></i> Galeri Foto</a>
+              <a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog & Tips</a>
+              <a href="index.html#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+              <a href="about.html#team"><i class="fa-solid fa-users"></i> Tim Kami</a>
+            </div>
+          </li>
+          
+          <li><a href="contact.html" class="hover:text-white/80 transition-colors">Kontak</a></li>
+          <li><a href="login.html" class="px-4 py-2 bg-white text-primary rounded-lg hover:bg-white/90 transition-all font-semibold">Login</a></li>
+        </ul>
+
+        <button class="menu-bar lg:hidden text-2xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="menu-mobile lg:hidden bg-primary-dark rounded-lg mt-2">
+        <ul class="flex flex-col py-4">
+          <li><a href="index.html" class="block px-6 py-3 text-white hover:bg-white/10">Beranda</a></li>
+          <li><a href="about.html" class="block px-6 py-3 text-white hover:bg-white/10">Tentang</a></li>
+          
+          <li>
+            <button class="mobile-dropdown-toggle w-full px-6 py-3 text-white hover:bg-white/10 text-left">
+              <span>Destinasi</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="mobile-dropdown-content">
+              <a href="destinations.html#kuta" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🏖️ Pantai Kuta</a>
+              <a href="destinations.html#pink" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🌸 Pantai Pink</a>
+              <a href="destinations.html#tanjung-tinggi" class="block px-8 py-2 text-white text-sm hover:bg-white/10">⛰️ Tanjung Tinggi</a>
+              <a href="destinations.html#ora" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🐠 Pantai Ora</a>
+              <a href="destinations.html#nihiwatu" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🌅 Pantai Nihiwatu</a>
+              <a href="destinations.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🗺️ Semua Destinasi</a>
+            </div>
+          </li>
+          
+          <li>
+            <button class="mobile-dropdown-toggle w-full px-6 py-3 text-white bg-white/20 text-left">
+              <span>Paket Wisata</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="mobile-dropdown-content">
+              <a href="packages.html#basic" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🏷️ Basic - Rp 150K</a>
+              <a href="packages.html#standard" class="block px-8 py-2 text-white text-sm hover:bg-white/10">⭐ Standard - Rp 300K</a>
+              <a href="packages.html#premium" class="block px-8 py-2 text-white text-sm hover:bg-white/10">👑 Premium - Rp 500K</a>
+              <a href="contact.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">✨ Paket Custom</a>
+            </div>
+          </li>
+          
+          <li>
+            <button class="mobile-dropdown-toggle w-full px-6 py-3 text-white hover:bg-white/10 text-left">
+              <span>Layanan</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="mobile-dropdown-content">
+              <a href="index.html#service" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🛎️ Layanan Kami</a>
+              <a href="index.html#boking" class="block px-8 py-2 text-white text-sm hover:bg-white/10">📅 Booking Online</a>
+              <a href="payment.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">💳 Pembayaran</a>
+              <a href="contact.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🎧 Customer Service</a>
+            </div>
+          </li>
+          
+          <li>
+            <button class="mobile-dropdown-toggle w-full px-6 py-3 text-white hover:bg-white/10 text-left">
+              <span>Informasi</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="mobile-dropdown-content">
+              <a href="gallery.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🖼️ Galeri Foto</a>
+              <a href="blog.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">📰 Blog & Tips</a>
+              <a href="index.html#faq" class="block px-8 py-2 text-white text-sm hover:bg-white/10">❓ FAQ</a>
+              <a href="about.html#team" class="block px-8 py-2 text-white text-sm hover:bg-white/10">👥 Tim Kami</a>
+            </div>
+          </li>
+          
+          <li><a href="contact.html" class="block px-6 py-3 text-white hover:bg-white/10">Kontak</a></li>
+          <li class="px-6 py-3"><a href="login.html" class="block text-center py-2 rounded-lg bg-white text-primary">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative h-[400px] bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/img/hero-bg.jpg')">
+    <div class="absolute inset-0 flex items-center justify-center text-white text-center">
+      <div data-aos="fade-up">
+        <h1 class="text-5xl font-bold mb-4">Paket Tour Pantai</h1>
+        <p class="text-xl">Pilih Paket Liburan Terbaik untuk Anda</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-4 max-w-7xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Package 1 - Basic -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:-translate-y-2 transition-all border-2 border-gray-100" data-aos="fade-up">
+          <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 text-center">
+            <h3 class="text-2xl font-bold mb-2">Paket Basic</h3>
+            <div class="text-4xl font-bold mb-2">Rp 150K</div>
+            <p class="text-sm opacity-90">per orang</p>
+          </div>
+          <div class="p-6">
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Tiket masuk pantai</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Pemandu wisata</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Dokumentasi foto</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Asuransi perjalanan</span>
+              </li>
+              <li class="flex items-start gap-2 text-gray-400">
+                <i class="fa-solid fa-times mt-1"></i>
+                <span>Makan siang</span>
+              </li>
+              <li class="flex items-start gap-2 text-gray-400">
+                <i class="fa-solid fa-times mt-1"></i>
+                <span>Transportasi</span>
+              </li>
+            </ul>
+            <a href="payment.html" class="block w-full text-center px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-semibold">
+              Pilih Paket
+            </a>
+          </div>
+        </div>
+
+        <!-- Package 2 - Standard (Popular) -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:-translate-y-2 transition-all border-4 border-primary relative" data-aos="fade-up" data-aos-delay="100">
+          <div class="absolute top-0 right-0 bg-yellow-400 text-gray-900 px-4 py-1 rounded-bl-lg font-bold text-sm">
+            <i class="fa-solid fa-star mr-1"></i> POPULER
+          </div>
+          <div class="bg-gradient-to-r from-primary to-primary-dark text-white p-6 text-center">
+            <h3 class="text-2xl font-bold mb-2">Paket Standard</h3>
+            <div class="text-4xl font-bold mb-2">Rp 300K</div>
+            <p class="text-sm opacity-90">per orang</p>
+          </div>
+          <div class="p-6">
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Tiket masuk pantai</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Pemandu wisata profesional</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Dokumentasi foto & video</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Asuransi perjalanan</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Makan siang seafood</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Transportasi AC</span>
+              </li>
+            </ul>
+            <a href="payment.html" class="block w-full text-center px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">
+              Pilih Paket
+            </a>
+          </div>
+        </div>
+
+        <!-- Package 3 - Premium -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden hover:-translate-y-2 transition-all border-2 border-gray-100" data-aos="fade-up" data-aos-delay="200">
+          <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 text-center">
+            <h3 class="text-2xl font-bold mb-2">Paket Premium</h3>
+            <div class="text-4xl font-bold mb-2">Rp 500K</div>
+            <p class="text-sm opacity-90">per orang</p>
+          </div>
+          <div class="p-6">
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Tiket masuk pantai VIP</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Pemandu wisata berpengalaman</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Dokumentasi profesional</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Asuransi perjalanan premium</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Makan 3x (seafood premium)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <i class="fa-solid fa-check text-green-500 mt-1"></i>
+                <span>Transportasi luxury + hotel</span>
+              </li>
+            </ul>
+            <a href="payment.html" class="block w-full text-center px-6 py-3 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-all font-semibold">
+              Pilih Paket
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Package -->
+      <div class="mt-16 bg-gradient-to-r from-primary to-primary-dark text-white rounded-2xl p-10 text-center" data-aos="fade-up">
+        <h3 class="text-3xl font-bold mb-4">Butuh Paket Custom?</h3>
+        <p class="text-lg mb-6">Kami bisa sesuaikan paket tour sesuai kebutuhan dan budget Anda</p>
+        <a href="contact.html" class="inline-block px-8 py-4 bg-white text-primary rounded-lg font-semibold hover:-translate-y-1 hover:shadow-xl transition-all">
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4 max-w-7xl text-center">
+      <p>&copy; 2024 Pantai Indonesia. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+    
+    const menuBar = document.querySelector('.menu-bar');
+    const menuMobile = document.querySelector('.menu-mobile');
+    if (menuBar && menuMobile) {
+      menuBar.addEventListener('click', () => {
+        menuMobile.classList.toggle('active');
+      });
+    }
+    
+    // Mobile Dropdown Toggle
+    const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+    mobileDropdownToggles.forEach(toggle => {
+      toggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        const content = this.nextElementSibling;
+        content.classList.toggle('active');
+        
+        mobileDropdownToggles.forEach(otherToggle => {
+          if (otherToggle !== this) {
+            otherToggle.classList.remove('active');
+            otherToggle.nextElementSibling.classList.remove('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

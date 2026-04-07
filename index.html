@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4fc7fa',
+            'primary-dark': '#3ab3e6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    .loading-screen.hidden { opacity: 0; visibility: hidden; }
+    .menu-mobile { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .menu-mobile.active { max-height: 800px; }
+    .navbar.scrolled { background-color: #238ebc; }
+    
+    /* Dropdown Menu Styles */
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 240px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      margin-top: 10px;
+    }
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 12px 20px;
+      color: #333;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 15px;
+    }
+    .dropdown-menu a:first-child {
+      border-radius: 12px 12px 0 0;
+    }
+    .dropdown-menu a:last-child {
+      border-radius: 0 0 12px 12px;
+    }
+    .dropdown-menu a:hover {
+      background: #4fc7fa;
+      color: white;
+      padding-left: 25px;
+    }
+    .dropdown-menu a i {
+      margin-right: 8px;
+      width: 20px;
+    }
+    .dropdown-toggle::after {
+      content: '▼';
+      font-size: 10px;
+      margin-left: 5px;
+      transition: transform 0.3s;
+    }
+    .dropdown:hover .dropdown-toggle::after {
+      transform: rotate(180deg);
+    }
+    
+    /* Mobile Dropdown */
+    .mobile-dropdown-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: rgba(255,255,255,0.1);
+      margin: 0 10px;
+      border-radius: 8px;
+    }
+    .mobile-dropdown-content.active {
+      max-height: 500px;
+    }
+    .mobile-dropdown-toggle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mobile-dropdown-toggle .arrow {
+      transition: transform 0.3s;
+    }
+    .mobile-dropdown-toggle.active .arrow {
+      transform: rotate(180deg);
+    }
+  </style>
+  <link rel="shortcut icon" href="assets/img/favicon-pantai.png" type="image/x-icon" />
+  <title>Pantai Indonesia</title>
+</head>
+<body class="font-poppins">
+  <!-- Loading Screen -->
+  <div class="loading-screen fixed inset-0 bg-gradient-to-br from-primary via-blue-600 to-blue-900 flex flex-col items-center justify-center z-[99999] transition-all duration-500">
+    <div class="w-16 h-16 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
+    <div class="text-white mt-5 text-xl font-semibold">Memuat Pantai Indonesia...</div>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button class="scroll-to-top fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-br from-primary to-primary-dark text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:-translate-y-1 z-50">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20bertanya%20tentang%20booking%20pantai" target="_blank" class="fixed bottom-24 right-8 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl z-50 group" aria-label="Chat WhatsApp">
+    <i class="fa-brands fa-whatsapp text-3xl group-hover:scale-110 transition-transform"></i>
+    <span class="absolute right-16 bg-green-500 text-white px-3 py-1 rounded-lg text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Chat Kami!</span>
+  </a>
+
+  <!-- Header -->
+  <header class="bg-cover bg-center bg-fixed relative" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('assets/img/hero-bg.jpg')">
+    <!-- Navbar -->
+    <nav class="navbar fixed w-full top-0 z-[9999] transition-all duration-300 py-3">
+      <div class="container mx-auto px-4 max-w-7xl">
+        <div class="flex justify-between items-center py-4">
+          <div class="logo">
+            <h1 class="text-white font-bold text-lg md:text-2xl">Pantai Indonesia</h1>
+          </div>
+          
+          <!-- Desktop Menu -->
+          <ul class="hidden lg:flex gap-8 list-none items-center">
+            <li><a href="index.html" class="text-white font-medium hover:text-white/80 transition-all">Beranda</a></li>
+            <li><a href="about.html" class="text-white font-medium hover:text-white/80 transition-all">Tentang</a></li>
+            
+            <!-- Destinasi Dropdown -->
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle text-white font-medium hover:text-white/80 transition-all">Destinasi</a>
+              <div class="dropdown-menu">
+                <a href="destinations.html#kuta"><i class="fa-solid fa-umbrella-beach"></i> Pantai Kuta, Bali</a>
+                <a href="destinations.html#pink"><i class="fa-solid fa-water"></i> Pantai Pink, Lombok</a>
+                <a href="destinations.html#tanjung-tinggi"><i class="fa-solid fa-mountain"></i> Pantai Tanjung Tinggi</a>
+                <a href="destinations.html#ora"><i class="fa-solid fa-fish"></i> Pantai Ora, Maluku</a>
+                <a href="destinations.html#nihiwatu"><i class="fa-solid fa-sun"></i> Pantai Nihiwatu, Sumba</a>
+                <a href="destinations.html"><i class="fa-solid fa-map"></i> Lihat Semua Destinasi</a>
+              </div>
+            </li>
+            
+            <!-- Paket Wisata Dropdown -->
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle text-white font-medium hover:text-white/80 transition-all">Paket Wisata</a>
+              <div class="dropdown-menu">
+                <a href="packages.html#basic"><i class="fa-solid fa-tag"></i> Paket Basic - Rp 150K</a>
+                <a href="packages.html#standard"><i class="fa-solid fa-star"></i> Paket Standard - Rp 300K</a>
+                <a href="packages.html#premium"><i class="fa-solid fa-crown"></i> Paket Premium - Rp 500K</a>
+                <a href="contact.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Paket Custom</a>
+              </div>
+            </li>
+            
+            <!-- Layanan Dropdown -->
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle text-white font-medium hover:text-white/80 transition-all">Layanan</a>
+              <div class="dropdown-menu">
+                <a href="index.html#service"><i class="fa-solid fa-concierge-bell"></i> Layanan Kami</a>
+                <a href="index.html#boking"><i class="fa-solid fa-calendar-check"></i> Booking Online</a>
+                <a href="payment.html"><i class="fa-solid fa-credit-card"></i> Pembayaran</a>
+                <a href="contact.html"><i class="fa-solid fa-headset"></i> Customer Service</a>
+              </div>
+            </li>
+            
+            <!-- Informasi Dropdown -->
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle text-white font-medium hover:text-white/80 transition-all">Informasi</a>
+              <div class="dropdown-menu">
+                <a href="gallery.html"><i class="fa-solid fa-images"></i> Galeri Foto</a>
+                <a href="blog.html"><i class="fa-solid fa-newspaper"></i> Blog & Tips</a>
+                <a href="index.html#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+                <a href="about.html#team"><i class="fa-solid fa-users"></i> Tim Kami</a>
+              </div>
+            </li>
+            
+            <li><a href="contact.html" class="text-white font-medium hover:text-white/80 transition-all">Kontak</a></li>
+          </ul>
+
+          <!-- Auth Buttons -->
+          <div class="auth-buttons hidden lg:flex gap-4" id="authButtons">
+            <a href="login.html" class="px-5 py-2 rounded-lg text-white border-2 border-white hover:bg-white hover:text-primary transition-all font-semibold">Login</a>
+            <a href="register.html" class="px-5 py-2 rounded-lg bg-white text-primary hover:bg-transparent hover:text-white hover:border-2 hover:border-white transition-all font-semibold">Daftar</a>
+          </div>
+
+          <!-- User Menu -->
+          <div class="user-menu hidden lg:flex items-center gap-3" id="userMenu" style="display: none;">
+            <a href="dashboard.html" class="px-5 py-2 rounded-lg bg-white/20 text-white border-2 border-white/30 backdrop-blur-md hover:bg-white/30 transition-all font-semibold">
+              <i class="fa-solid fa-user"></i> <span id="userNameNav"></span>
+            </a>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button class="menu-bar lg:hidden text-white text-2xl">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="menu-mobile lg:hidden bg-primary-dark rounded-lg mt-2">
+          <ul class="flex flex-col py-4">
+            <li><a href="index.html" class="block px-6 py-3 text-white hover:bg-white/10">Beranda</a></li>
+            <li><a href="about.html" class="block px-6 py-3 text-white hover:bg-white/10">Tentang</a></li>
+            
+            <!-- Destinasi Mobile Dropdown -->
+            <li>
+              <button class="mobile-dropdown-toggle w-full px-6 py-3 text-white hover:bg-white/10 text-left">
+                <span>Destinasi</span>
+                <span class="arrow">▼</span>
+              </button>
+              <div class="mobile-dropdown-content">
+                <a href="destinations.html#kuta" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🏖️ Pantai Kuta</a>
+                <a href="destinations.html#pink" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🌸 Pantai Pink</a>
+                <a href="destinations.html#tanjung-tinggi" class="block px-8 py-2 text-white text-sm hover:bg-white/10">⛰️ Tanjung Tinggi</a>
+                <a href="destinations.html#ora" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🐠 Pantai Ora</a>
+                <a href="destinations.html#nihiwatu" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🌅 Pantai Nihiwatu</a>
+                <a href="destinations.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🗺️ Semua Destinasi</a>
+              </div>
+            </li>
+            
+            <!-- Paket Wisata Mobile Dropdown -->
+            <li>
+              <button class="mobile-dropdown-toggle w-full px-6 py-3 text-white hover:bg-white/10 text-left">
+                <span>Paket Wisata</span>
+                <span class="arrow">▼</span>
+              </button>
+              <div class="mobile-dropdown-content">
+                <a href="packages.html#basic" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🏷️ Basic - Rp 150K</a>
+                <a href="packages.html#standard" class="block px-8 py-2 text-white text-sm hover:bg-white/10">⭐ Standard - Rp 300K</a>
+                <a href="packages.html#premium" class="block px-8 py-2 text-white text-sm hover:bg-white/10">👑 Premium - Rp 500K</a>
+                <a href="contact.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">✨ Paket Custom</a>
+              </div>
+            </li>
+            
+            <!-- Layanan Mobile Dropdown -->
+            <li>
+              <button class="mobile-dropdown-toggle w-full px-6 py-3 text-white hover:bg-white/10 text-left">
+                <span>Layanan</span>
+                <span class="arrow">▼</span>
+              </button>
+              <div class="mobile-dropdown-content">
+                <a href="index.html#service" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🛎️ Layanan Kami</a>
+                <a href="index.html#boking" class="block px-8 py-2 text-white text-sm hover:bg-white/10">📅 Booking Online</a>
+                <a href="payment.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">💳 Pembayaran</a>
+                <a href="contact.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🎧 Customer Service</a>
+              </div>
+            </li>
+            
+            <!-- Informasi Mobile Dropdown -->
+            <li>
+              <button class="mobile-dropdown-toggle w-full px-6 py-3 text-white hover:bg-white/10 text-left">
+                <span>Informasi</span>
+                <span class="arrow">▼</span>
+              </button>
+              <div class="mobile-dropdown-content">
+                <a href="gallery.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">🖼️ Galeri Foto</a>
+                <a href="blog.html" class="block px-8 py-2 text-white text-sm hover:bg-white/10">📰 Blog & Tips</a>
+                <a href="index.html#faq" class="block px-8 py-2 text-white text-sm hover:bg-white/10">❓ FAQ</a>
+                <a href="about.html#team" class="block px-8 py-2 text-white text-sm hover:bg-white/10">👥 Tim Kami</a>
+              </div>
+            </li>
+            
+            <li><a href="contact.html" class="block px-6 py-3 text-white hover:bg-white/10">Kontak</a></li>
+            
+            <li class="px-6 py-3 flex gap-3">
+              <a href="login.html" class="flex-1 text-center py-2 rounded-lg border-2 border-white text-white">Login</a>
+              <a href="register.html" class="flex-1 text-center py-2 rounded-lg bg-white text-primary">Daftar</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="min-h-screen flex items-center pt-20" id="beranda">
+      <div class="container mx-auto px-4 max-w-7xl">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div class="text-white order-2 md:order-1 text-center md:text-left" data-aos="fade-right">
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+              Pantai Pilihan Terbaik<br />Liburan bersama keluarga
+            </h1>
+            <p class="text-base md:text-lg leading-relaxed mb-8">Pasir putih, ombak tenang, dan sunset yang cantik. Pilih pantai terbaik untuk liburanmu sekarang!</p>
+            <a href="#pantai" class="inline-block px-8 py-3 bg-primary text-white text-lg font-semibold rounded-lg hover:bg-primary-dark hover:-translate-y-1 hover:shadow-xl transition-all">
+              Explore Now
+            </a>
+          </div>
+          <div class="order-1 md:order-2" data-aos="fade-left">
+            <img src="assets/img/Hero.png" alt="Hero" class="w-full max-w-lg mx-auto" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <section class="bg-gradient-to-br from-gray-50 to-blue-50 py-20 relative overflow-hidden" id="service">
+    <div class="container mx-auto px-4 max-w-7xl">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 relative inline-block">
+          Layanan Kami
+          <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full"></span>
+        </h2>
+        <p class="text-lg text-gray-600 mt-8 max-w-2xl mx-auto">Nikmati pengalaman liburan pantai terbaik dengan layanan yang kami tawarkan</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white p-8 rounded-2xl shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+            <i class="fa-solid fa-coins text-3xl text-white"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-3 text-gray-800 group-hover:text-primary transition-colors">Harga Terjangkau</h4>
+          <p class="text-gray-600">Liburan hemat dengan pilihan paket wisata pantai yang ramah di kantong.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+            <i class="fa-solid fa-umbrella-beach text-3xl text-white"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-3 text-gray-800 group-hover:text-primary transition-colors">Spot Terbaik</h4>
+          <p class="text-gray-600">Rekomendasi pantai terbaik dengan view sunset, pasir putih, dan air laut jernih.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+            <i class="fa-solid fa-map-location-dot text-3xl text-white"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-3 text-gray-800 group-hover:text-primary transition-colors">Lokasi Mudah</h4>
+          <p class="text-gray-600">Akses mudah dengan rute jelas, cocok untuk liburan keluarga dan rombongan.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl shadow-lg text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="fade-up" data-aos-delay="400">
+          <div class="w-20 h-20 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 group-hover:rotate-6 transition-all">
+            <i class="fa-solid fa-hotel text-3xl text-white"></i>
+          </div>
+          <h4 class="text-xl font-semibold mb-3 text-gray-800 group-hover:text-primary transition-colors">Fasilitas Lengkap</h4>
+          <p class="text-gray-600">Tersedia penginapan, tempat makan, dan area nyaman untuk bersantai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pantai Section -->
+  <section class="py-20" id="pantai">
+    <div class="container mx-auto px-4 max-w-7xl">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 relative inline-block">
+          Pantai
+          <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full"></span>
+        </h2>
+        <p class="text-lg text-gray-600 mt-8 max-w-2xl mx-auto">Jelajahi pantai-pantai terbaik di Indonesia, dari pasir putih yang lembut sampai laut biru yang jernih.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="zoom-in" data-aos-delay="100">
+          <div class="relative overflow-hidden">
+            <img src="assets/img/pantai1.jpeg" alt="Pantai Kuta" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-gray-800">Pantai Kuta</h4>
+            <p class="text-gray-600 text-sm mb-4">Pantai ikonik dengan sunset cantik, cocok untuk surfing dan jalan sore.</p>
+            <a href="#pantai-kuta" class="inline-block w-full text-center px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="zoom-in" data-aos-delay="200">
+          <div class="relative overflow-hidden">
+            <img src="assets/img/pantai2.jpg" alt="Pantai Pink" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-gray-800">Pantai Pink</h4>
+            <p class="text-gray-600 text-sm mb-4">Pantai unik dengan pasir berwarna pink dan air laut yang jernih.</p>
+            <a href="#pantai-pink" class="inline-block w-full text-center px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="zoom-in" data-aos-delay="300">
+          <div class="relative overflow-hidden">
+            <img src="assets/img/pantai3.jpg" alt="Pantai Tanjung Tinggi" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-gray-800">Pantai Tanjung Tinggi</h4>
+            <p class="text-gray-600 text-sm mb-4">Terkenal dengan batu granit besar dan spot foto yang aesthetic.</p>
+            <a href="#pantai-tanjung-tinggi" class="inline-block w-full text-center px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="zoom-in" data-aos-delay="100">
+          <div class="relative overflow-hidden">
+            <img src="assets/img/pantai4.jpg" alt="Pantai Ora" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-gray-800">Pantai Ora</h4>
+            <p class="text-gray-600 text-sm mb-4">Nuansa Maldives Indonesia, air tenang cocok untuk snorkeling.</p>
+            <a href="#pantai-ora" class="inline-block w-full text-center px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="zoom-in" data-aos-delay="200">
+          <div class="relative overflow-hidden">
+            <img src="assets/img/pantai5.jpg" alt="Pantai Nihiwatu" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-gray-800">Pantai Nihiwatu</h4>
+            <p class="text-gray-600 text-sm mb-4">Salah satu pantai terbaik dunia dengan ombak indah dan view eksotis.</p>
+            <a href="#pantai-nihiwatu" class="inline-block w-full text-center px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="zoom-in" data-aos-delay="300">
+          <div class="relative overflow-hidden">
+            <img src="assets/img/pantai6.jpeg" alt="Pantai Parangtritis" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-gray-800">Pantai Parangtritis</h4>
+            <p class="text-gray-600 text-sm mb-4">Pantai legendaris dengan suasana khas dan pemandangan sunset luas.</p>
+            <a href="#pantai-parangtritis" class="inline-block w-full text-center px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="zoom-in" data-aos-delay="100">
+          <div class="relative overflow-hidden">
+            <img src="assets/img/pantai7.jpeg" alt="Pantai Tanjung Bira" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-gray-800">Pantai Tanjung Bira</h4>
+            <p class="text-gray-600 text-sm mb-4">Pasir putih halus dan laut biru jernih, cocok untuk berenang dan snorkeling.</p>
+            <a href="#pantai-tanjung-bira" class="inline-block w-full text-center px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">Lihat Detail</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group" data-aos="zoom-in" data-aos-delay="200">
+          <div class="relative overflow-hidden">
+            <img src="assets/img/pantai8.jpeg" alt="Pantai Teluk Asmara" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-gray-800">Pantai Teluk Asmara</h4>
+            <p class="text-gray-600 text-sm mb-4">Teluk cantik dengan pulau-pulau kecil, vibes-nya mirip Raja Ampat mini.</p>
+            <a href="#pantai-teluk-asmara" class="inline-block w-full text-center px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all font-semibold">Lihat Detail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 bg-gray-100" id="faq">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 relative inline-block">
+          FAQ
+          <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full"></span>
+        </h2>
+        <p class="text-lg text-gray-600 mt-8">Pertanyaan yang sering ditanyakan sebelum liburan.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+          <button class="faq-pertanyaan w-full px-6 py-4 flex justify-between items-center text-left font-semibold text-gray-800 hover:bg-gray-50 transition-colors">
+            Apakah bisa booking untuk rombongan keluarga?
+            <span class="icon text-2xl transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-jawaban max-h-0 overflow-hidden transition-all duration-300">
+            <p class="px-6 pb-4 text-gray-600">Bisa. Kami menyediakan paket keluarga dan rombongan dengan harga lebih hemat.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+          <button class="faq-pertanyaan w-full px-6 py-4 flex justify-between items-center text-left font-semibold text-gray-800 hover:bg-gray-50 transition-colors">
+            Apakah tersedia paket penginapan?
+            <span class="icon text-2xl transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-jawaban max-h-0 overflow-hidden transition-all duration-300">
+            <p class="px-6 pb-4 text-gray-600">Tersedia. Kamu bisa pilih paket dengan hotel/penginapan sesuai budget.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+          <button class="faq-pertanyaan w-full px-6 py-4 flex justify-between items-center text-left font-semibold text-gray-800 hover:bg-gray-50 transition-colors">
+            Bagaimana cara daftar atau booking?
+            <span class="icon text-2xl transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-jawaban max-h-0 overflow-hidden transition-all duration-300">
+            <p class="px-6 pb-4 text-gray-600">Kamu bisa klik tombol WhatsApp/Instagram di bagian Daftar untuk konsultasi dan booking.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+          <button class="faq-pertanyaan w-full px-6 py-4 flex justify-between items-center text-left font-semibold text-gray-800 hover:bg-gray-50 transition-colors">
+            Apakah aman untuk anak-anak?
+            <span class="icon text-2xl transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-jawaban max-h-0 overflow-hidden transition-all duration-300">
+            <p class="px-6 pb-4 text-gray-600">Aman. Kami akan rekomendasikan pantai yang ombaknya tenang dan cocok untuk liburan keluarga.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="500">
+          <button class="faq-pertanyaan w-full px-6 py-4 flex justify-between items-center text-left font-semibold text-gray-800 hover:bg-gray-50 transition-colors">
+            Pembayaran bisa lewat apa saja?
+            <span class="icon text-2xl transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-jawaban max-h-0 overflow-hidden transition-all duration-300">
+            <p class="px-6 pb-4 text-gray-600">Pembayaran bisa melalui transfer bank, e-wallet, atau pembayaran langsung sesuai kesepakatan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="py-20 bg-white" id="boking">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4 relative inline-block">
+          Daftar Kunjungan Pantai
+          <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-20 h-1 bg-gradient-to-r from-primary to-primary-dark rounded-full"></span>
+        </h2>
+        <p class="text-lg text-gray-600 mt-8">Isi formulir di bawah untuk memesan kunjungan Anda ke pantai-pantai indah Indonesia</p>
+      </div>
+
+      <form class="booking-form bg-gray-50 p-8 md:p-10 rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="200">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="nama" class="block mb-2 text-gray-800 font-semibold">Nama Lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-all" />
+          </div>
+          <div>
+            <label for="email" class="block mb-2 text-gray-800 font-semibold">Email</label>
+            <input type="email" id="email" name="email" placeholder="email@example.com" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-all" />
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="telepon" class="block mb-2 text-gray-800 font-semibold">Nomor Telepon</label>
+            <input type="tel" id="telepon" name="telepon" placeholder="08123456789" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-all" />
+          </div>
+          <div>
+            <label for="jumlah" class="block mb-2 text-gray-800 font-semibold">Jumlah Pengunjung</label>
+            <input type="number" id="jumlah" name="jumlah" min="1" placeholder="Jumlah orang" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-all" />
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="pantai" class="block mb-2 text-gray-800 font-semibold">Pilih Pantai</label>
+            <select id="pantai" name="pantai" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-all">
+              <option value="">-- Pilih Pantai --</option>
+              <option value="kuta">Pantai Kuta, Bali</option>
+              <option value="pink">Pantai Pink, Lombok</option>
+              <option value="derawan">Pantai Derawan, Kalimantan</option>
+              <option value="nihiwatu">Pantai Nihiwatu, Sumba</option>
+              <option value="ora">Pantai Ora, Maluku</option>
+            </select>
+          </div>
+          <div>
+            <label for="tanggal" class="block mb-2 text-gray-800 font-semibold">Tanggal Kunjungan</label>
+            <input type="date" id="tanggal" name="tanggal" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-all" />
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label for="pesan" class="block mb-2 text-gray-800 font-semibold">Pesan Tambahan (Opsional)</label>
+          <textarea id="pesan" name="pesan" rows="4" placeholder="Ada permintaan khusus?" class="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:border-primary focus:outline-none transition-all"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 bg-gradient-to-r from-primary to-primary-dark text-white rounded-lg font-semibold text-lg hover:-translate-y-1 hover:shadow-xl transition-all">
+          Kirim Pendaftaran
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-br from-primary via-primary-darker to-blue-900 text-white py-16 relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/10 to-transparent pointer-events-none"></div>
+    
+    <div class="container mx-auto px-4 max-w-7xl relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-10">
+        <div data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-2xl font-bold mb-4">Pantai Indonesia</h3>
+          <p class="text-white/90 mb-4 leading-relaxed">Jelajahi keindahan pantai-pantai terbaik di Indonesia. Dari Sabang sampai Merauke, kami siap menemani petualangan Anda.</p>
+          
+          <!-- WhatsApp Button -->
+          <a href="https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20bertanya%20tentang%20booking%20pantai" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-green-500 hover:bg-green-600 rounded-lg font-semibold transition-all hover:-translate-y-1 hover:shadow-xl mb-4">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Chat WhatsApp</span>
+          </a>
+          
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/30 hover:-translate-y-1 transition-all">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/30 hover:-translate-y-1 transition-all">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/30 hover:-translate-y-1 transition-all">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/30 hover:-translate-y-1 transition-all">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-xl font-bold mb-4">Tautan Cepat</h3>
+          <ul class="space-y-2">
+            <li><a href="#beranda" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Beranda</a></li>
+            <li><a href="#service" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Layanan Kami</a></li>
+            <li><a href="#pantai" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Pantai</a></li>
+            <li><a href="#faq" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Pertanyaan</a></li>
+            <li><a href="#boking" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Kunjungan</a></li>
+          </ul>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="300">
+          <h3 class="text-xl font-bold mb-4">Destinasi Populer</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Pantai Kuta, Bali</a></li>
+            <li><a href="#" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Pantai Pink, Lombok</a></li>
+            <li><a href="#" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Pantai Derawan, Kalimantan</a></li>
+            <li><a href="#" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Pantai Nihiwatu, Sumba</a></li>
+            <li><a href="#" class="text-white/90 hover:text-white hover:translate-x-1 inline-block transition-all">Raja Ampat, Papua</a></li>
+          </ul>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="400">
+          <h3 class="text-xl font-bold mb-4">Hubungi Kami</h3>
+          <ul class="space-y-3 text-white/90">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-location-dot mt-1"></i>
+              <span>Jl. Pantai Indah No. 123<br/>Jakarta Utara, Indonesia</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+6281234567890" class="hover:text-white">+62 812-3456-7890</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:info@pantaiindonesia.com" class="hover:text-white">info@pantaiindonesia.com</a>
+            </li>
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-clock mt-1"></i>
+              <span>Senin - Minggu<br/>08:00 - 20:00 WIB</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/20 pt-8 text-center text-white/90">
+        <p>&copy; 2024 Pantai Indonesia. Semua hak dilindungi undang-undang.</p>
+        <p class="text-sm mt-2">Made with ❤️ in Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="dist/js/script.js"></script>
+</body>
+</html>

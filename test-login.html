@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Login System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #4fc7fa;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #3ab3e6;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+    .error {
+      color: red;
+      font-weight: bold;
+    }
+    .info {
+      background: #e3f2fd;
+      padding: 10px;
+      border-left: 4px solid #2196f3;
+      margin: 10px 0;
+    }
+    pre {
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Test Login System - Pantai Indonesia</h1>
+
+  <div class="test-box">
+    <h2>1. Check LocalStorage</h2>
+    <button onclick="checkLocalStorage()">Check Users in Database</button>
+    <button onclick="clearLocalStorage()">Clear All Data</button>
+    <div id="storageResult"></div>
+  </div>
+
+  <div class="test-box">
+    <h2>2. Create Demo User</h2>
+    <button onclick="createDemoUser()">Create Demo User</button>
+    <div id="demoResult"></div>
+  </div>
+
+  <div class="test-box">
+    <h2>3. Test Login</h2>
+    <div class="info">
+      <strong>Demo Account:</strong><br>
+      Email: demo@pantai.com<br>
+      Password: demo123
+    </div>
+    <button onclick="testLogin('demo@pantai.com', 'demo123')">Test Demo Login</button>
+    <button onclick="testLogin('wrong@email.com', 'wrong')">Test Wrong Login</button>
+    <div id="loginResult"></div>
+  </div>
+
+  <div class="test-box">
+    <h2>4. Test Registration</h2>
+    <button onclick="testRegister()">Test Register New User</button>
+    <div id="registerResult"></div>
+  </div>
+
+  <div class="test-box">
+    <h2>5. Go to Login Page</h2>
+    <a href="login.html"><button>Open Login Page</button></a>
+    <a href="register.html"><button>Open Register Page</button></a>
+  </div>
+
+  <script>
+    function checkLocalStorage() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+      
+      let html = '<h3>Database Status:</h3>';
+      html += `<p>Total Users: <strong>${users.length}</strong></p>`;
+      
+      if (users.length > 0) {
+        html += '<h4>Users List:</h4><pre>';
+        users.forEach((user, index) => {
+          html += `${index + 1}. ${user.name} (${user.email})\n`;
+        });
+        html += '</pre>';
+      } else {
+        html += '<p class="error">❌ No users found in database!</p>';
+      }
+      
+      if (currentUser) {
+        html += `<p class="success">✅ Current logged in user: ${currentUser.name} (${currentUser.email})</p>`;
+      } else {
+        html += '<p>No user currently logged in</p>';
+      }
+      
+      document.getElementById('storageResult').innerHTML = html;
+    }
+
+    function clearLocalStorage() {
+      if (confirm('Are you sure? This will delete all users and logout current user.')) {
+        localStorage.removeItem('users');
+        localStorage.removeItem('currentUser');
+        document.getElementById('storageResult').innerHTML = '<p class="success">✅ All data cleared!</p>';
+      }
+    }
+
+    function createDemoUser() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      
+      // Check if demo user already exists
+      const demoExists = users.find(u => u.email === 'demo@pantai.com');
+      
+      if (demoExists) {
+        document.getElementById('demoResult').innerHTML = '<p class="error">❌ Demo user already exists!</p>';
+        return;
+      }
+      
+      const demoUser = {
+        id: '1',
+        name: 'Demo User',
+        email: 'demo@pantai.com',
+        password: 'demo123',
+        createdAt: new Date().toISOString()
+      };
+      
+      users.push(demoUser);
+      localStorage.setItem('users', JSON.stringify(users));
+      
+      document.getElementById('demoResult').innerHTML = `
+        <p class="success">✅ Demo user created successfully!</p>
+        <pre>${JSON.stringify(demoUser, null, 2)}</pre>
+      `;
+    }
+
+    function testLogin(email, password) {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      
+      let html = `<h3>Testing Login:</h3>`;
+      html += `<p>Email: ${email}</p>`;
+      html += `<p>Password: ${password}</p>`;
+      
+      const user = users.find(u => u.email === email && u.password === password);
+      
+      if (user) {
+        localStorage.setItem('currentUser', JSON.stringify({
+          id: user.id,
+          name: user.name,
+          email: user.email
+        }));
+        
+        html += `<p class="success">✅ LOGIN SUCCESS!</p>`;
+        html += `<p>Welcome, ${user.name}!</p>`;
+        html += `<p>You can now go to <a href="dashboard.html">Dashboard</a></p>`;
+      } else {
+        html += `<p class="error">❌ LOGIN FAILED!</p>`;
+        html += `<p>Email or password is incorrect.</p>`;
+      }
+      
+      document.getElementById('loginResult').innerHTML = html;
+    }
+
+    function testRegister() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      
+      const testEmail = 'test' + Date.now() + '@pantai.com';
+      
+      const newUser = {
+        id: Date.now().toString(),
+        name: 'Test User',
+        email: testEmail,
+        password: 'test123',
+        createdAt: new Date().toISOString()
+      };
+      
+      users.push(newUser);
+      localStorage.setItem('users', JSON.stringify(users));
+      
+      document.getElementById('registerResult').innerHTML = `
+        <p class="success">✅ Registration successful!</p>
+        <pre>${JSON.stringify(newUser, null, 2)}</pre>
+        <p>You can now login with:</p>
+        <p>Email: ${newUser.email}</p>
+        <p>Password: test123</p>
+      `;
+    }
+
+    // Auto check on page load
+    window.onload = function() {
+      checkLocalStorage();
+    };
+  </script>
+</body>
+</html>

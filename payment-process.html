@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4fc7fa',
+            'primary-dark': '#3ab3e6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .countdown { font-variant-numeric: tabular-nums; }
+  </style>
+  <link rel="shortcut icon" href="assets/img/favicon-pantai.png" type="image/x-icon" />
+  <title>Proses Pembayaran - Pantai Indonesia</title>
+</head>
+<body class="font-poppins bg-gray-50">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-primary to-primary-dark text-white shadow-lg">
+    <nav class="container mx-auto px-4 max-w-7xl">
+      <div class="flex justify-between items-center py-5">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-umbrella-beach text-2xl"></i>
+          <h2 class="text-2xl font-bold">Pantai Indonesia</h2>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 max-w-4xl py-10">
+    <!-- Progress Steps -->
+    <div class="mb-10">
+      <div class="flex items-center justify-center">
+        <div class="flex items-center">
+          <div class="flex items-center text-primary">
+            <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <span class="ml-2 font-semibold hidden md:inline">Booking</span>
+          </div>
+          <div class="w-16 md:w-32 h-1 bg-primary mx-2"></div>
+          <div class="flex items-center text-primary">
+            <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <span class="ml-2 font-semibold hidden md:inline">Payment</span>
+          </div>
+          <div class="w-16 md:w-32 h-1 bg-primary mx-2"></div>
+          <div class="flex items-center text-primary">
+            <div class="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center font-bold pulse">3</div>
+            <span class="ml-2 font-semibold hidden md:inline">Proses</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Instructions -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-6">
+      <!-- Countdown Timer -->
+      <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg mb-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-clock text-red-500 text-2xl"></i>
+            <div>
+              <p class="font-semibold text-gray-800">Selesaikan Pembayaran Dalam:</p>
+              <p class="text-sm text-gray-600">Pesanan akan otomatis dibatalkan jika waktu habis</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-3xl font-bold text-red-500 countdown" id="countdown">23:59:59</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Method Info -->
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4">
+          <i class="fa-solid fa-credit-card mr-2"></i> Instruksi Pembayaran
+        </h2>
+        <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-lg">
+          <div id="paymentIcon" class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-500 rounded-xl flex items-center justify-center">
+            <i class="fa-solid fa-qrcode text-white text-2xl"></i>
+          </div>
+          <div>
+            <p class="text-sm text-gray-600">Metode Pembayaran</p>
+            <p class="text-xl font-bold text-gray-800" id="paymentMethodName">QRIS</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- QRIS Section -->
+      <div id="qrisSection" class="hidden">
+        <div class="text-center mb-6">
+          <div class="inline-block p-6 bg-white border-4 border-gray-200 rounded-2xl shadow-lg">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=00020101021226670016COM.NOBUBANK.WWW01189360050300000898740214545400000123450303UMI51440014ID.CO.QRIS.WWW0215ID10200000000150303UMI5204481253033605802ID5920Pantai%20Indonesia6007Jakarta61051234062070703A0163044C4D" alt="QRIS Code" class="w-64 h-64 mx-auto" />
+          </div>
+          <p class="mt-4 text-gray-600">Scan QR Code dengan aplikasi e-wallet Anda</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">1</div>
+            <div>
+              <p class="font-semibold text-gray-800">Buka Aplikasi E-Wallet</p>
+              <p class="text-sm text-gray-600">GoPay, OVO, DANA, ShopeePay, atau aplikasi bank</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">2</div>
+            <div>
+              <p class="font-semibold text-gray-800">Scan QR Code</p>
+              <p class="text-sm text-gray-600">Pilih menu "Scan" atau "Bayar" lalu scan QR code di atas</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">3</div>
+            <div>
+              <p class="font-semibold text-gray-800">Konfirmasi Pembayaran</p>
+              <p class="text-sm text-gray-600">Periksa detail dan konfirmasi pembayaran</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">4</div>
+            <div>
+              <p class="font-semibold text-gray-800">Selesai</p>
+              <p class="text-sm text-gray-600">Pembayaran akan otomatis terverifikasi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Transfer Section -->
+      <div id="bankSection" class="hidden">
+        <div class="bg-gray-50 rounded-xl p-6 mb-6">
+          <p class="text-sm text-gray-600 mb-2">Nomor Virtual Account</p>
+          <div class="flex items-center justify-between">
+            <p class="text-2xl font-bold text-gray-800 tracking-wider" id="vaNumber">8808 1234 5678 9012</p>
+            <button onclick="copyVA()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all">
+              <i class="fa-solid fa-copy mr-2"></i> Salin
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">1</div>
+            <div>
+              <p class="font-semibold text-gray-800">Buka Aplikasi Mobile Banking</p>
+              <p class="text-sm text-gray-600">Atau kunjungi ATM/Internet Banking</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">2</div>
+            <div>
+              <p class="font-semibold text-gray-800">Pilih Transfer ke Virtual Account</p>
+              <p class="text-sm text-gray-600">Masukkan nomor VA di atas</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">3</div>
+            <div>
+              <p class="font-semibold text-gray-800">Masukkan Nominal</p>
+              <p class="text-sm text-gray-600">Nominal harus sesuai: <span class="font-bold text-primary" id="bankAmount">Rp 0</span></p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">4</div>
+            <div>
+              <p class="font-semibold text-gray-800">Konfirmasi Transfer</p>
+              <p class="text-sm text-gray-600">Pembayaran akan otomatis terverifikasi dalam 5-10 menit</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E-Wallet Section -->
+      <div id="ewalletSection" class="hidden">
+        <div class="text-center mb-6">
+          <div class="inline-block p-8 bg-gradient-to-br from-primary to-primary-dark rounded-2xl shadow-lg">
+            <i class="fa-solid fa-mobile-screen-button text-white text-6xl mb-4"></i>
+            <p class="text-white font-semibold">Buka Aplikasi E-Wallet Anda</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">1</div>
+            <div>
+              <p class="font-semibold text-gray-800">Notifikasi Push</p>
+              <p class="text-sm text-gray-600">Cek notifikasi di aplikasi e-wallet Anda</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">2</div>
+            <div>
+              <p class="font-semibold text-gray-800">Konfirmasi Pembayaran</p>
+              <p class="text-sm text-gray-600">Periksa detail dan konfirmasi pembayaran</p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">3</div>
+            <div>
+              <p class="font-semibold text-gray-800">Selesai</p>
+              <p class="text-sm text-gray-600">Pembayaran akan otomatis terverifikasi</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+          <p class="text-sm text-gray-700">
+            <i class="fa-solid fa-info-circle text-yellow-500 mr-2"></i>
+            Jika tidak menerima notifikasi, buka aplikasi dan cek menu "Tagihan" atau "Pembayaran"
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h3 class="text-xl font-bold text-gray-800 mb-4">Detail Pesanan</h3>
+      <div class="space-y-3">
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-600">Pantai</span>
+          <span class="font-semibold text-gray-800" id="orderPantai">-</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-600">Tanggal</span>
+          <span class="font-semibold text-gray-800" id="orderTanggal">-</span>
+        </div>
+        <div class="flex justify-between text-sm">
+          <span class="text-gray-600">Jumlah Orang</span>
+          <span class="font-semibold text-gray-800" id="orderJumlah">-</span>
+        </div>
+        <div class="flex justify-between text-lg font-bold pt-3 border-t border-gray-200">
+          <span class="text-gray-800">Total Pembayaran</span>
+          <span class="text-primary" id="orderTotal">Rp 0</span>
+        </div>
+      </div>
+
+      <button onclick="simulatePayment()" class="w-full mt-6 py-3 bg-green-500 text-white rounded-xl font-semibold hover:bg-green-600 transition-all">
+        <i class="fa-solid fa-check-circle mr-2"></i> Simulasi Pembayaran Berhasil
+      </button>
+    </div>
+  </main>
+
+  <script src="dist/js/payment-process.js"></script>
+</body>
+</html>

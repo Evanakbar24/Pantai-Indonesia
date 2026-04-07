@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4fc7fa',
+            'primary-dark': '#3ab3e6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" />
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    @keyframes checkmark {
+      0% { stroke-dashoffset: 100; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes scaleIn {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .success-checkmark { animation: scaleIn 0.5s ease; }
+    .confetti { position: absolute; width: 10px; height: 10px; }
+  </style>
+  <link rel="shortcut icon" href="assets/img/favicon-pantai.png" type="image/x-icon" />
+  <title>Pembayaran Berhasil - Pantai Indonesia</title>
+</head>
+<body class="font-poppins bg-gradient-to-br from-green-50 to-blue-50 min-h-screen">
+  <!-- Confetti Container -->
+  <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50"></div>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 max-w-3xl py-10 flex items-center justify-center min-h-screen">
+    <div class="w-full">
+      <!-- Success Card -->
+      <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 text-center">
+        <!-- Success Icon -->
+        <div class="success-checkmark mb-6">
+          <div class="w-24 h-24 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto shadow-lg">
+            <i class="fa-solid fa-check text-white text-5xl"></i>
+          </div>
+        </div>
+
+        <!-- Success Message -->
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">
+          Pembayaran Berhasil! 🎉
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+          Terima kasih! Booking Anda telah dikonfirmasi
+        </p>
+
+        <!-- Booking Details -->
+        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 mb-8 text-left">
+          <h3 class="text-lg font-bold text-gray-800 mb-4 text-center">Detail Booking</h3>
+          
+          <div class="space-y-3">
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Booking ID</span>
+              <span class="font-semibold text-gray-800" id="bookingId">-</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Pantai</span>
+              <span class="font-semibold text-gray-800" id="bookingPantai">-</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Tanggal Kunjungan</span>
+              <span class="font-semibold text-gray-800" id="bookingTanggal">-</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Jumlah Orang</span>
+              <span class="font-semibold text-gray-800" id="bookingJumlah">-</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-gray-200">
+              <span class="text-gray-600">Metode Pembayaran</span>
+              <span class="font-semibold text-gray-800" id="bookingPayment">-</span>
+            </div>
+            <div class="flex justify-between items-center py-3">
+              <span class="text-lg font-bold text-gray-800">Total Dibayar</span>
+              <span class="text-xl font-bold text-primary" id="bookingTotal">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 mb-8 text-left">
+          <div class="flex gap-3">
+            <i class="fa-solid fa-info-circle text-blue-500 text-xl mt-1"></i>
+            <div class="text-sm text-gray-700">
+              <p class="font-semibold mb-2">Langkah Selanjutnya:</p>
+              <ul class="space-y-1">
+                <li>✅ Konfirmasi booking telah dikirim ke email Anda</li>
+                <li>✅ E-Ticket akan dikirim H-1 sebelum kunjungan</li>
+                <li>✅ Tunjukkan e-ticket saat check-in</li>
+                <li>✅ Hubungi customer service jika ada pertanyaan</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col md:flex-row gap-4">
+          <a href="dashboard.html" class="flex-1 py-4 bg-gradient-to-r from-primary to-primary-dark text-white rounded-xl font-semibold hover:-translate-y-1 hover:shadow-xl transition-all">
+            <i class="fa-solid fa-home mr-2"></i> Ke Dashboard
+          </a>
+          <button onclick="downloadReceipt()" class="flex-1 py-4 bg-white border-2 border-primary text-primary rounded-xl font-semibold hover:bg-primary hover:text-white transition-all">
+            <i class="fa-solid fa-download mr-2"></i> Download Bukti
+          </button>
+        </div>
+
+        <!-- Share -->
+        <div class="mt-8 pt-6 border-t border-gray-200">
+          <p class="text-gray-600 mb-3">Bagikan pengalaman Anda:</p>
+          <div class="flex justify-center gap-3">
+            <button class="w-12 h-12 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition-all hover:-translate-y-1">
+              <i class="fa-brands fa-facebook-f"></i>
+            </button>
+            <button class="w-12 h-12 bg-pink-500 text-white rounded-full hover:bg-pink-600 transition-all hover:-translate-y-1">
+              <i class="fa-brands fa-instagram"></i>
+            </button>
+            <button class="w-12 h-12 bg-blue-400 text-white rounded-full hover:bg-blue-500 transition-all hover:-translate-y-1">
+              <i class="fa-brands fa-twitter"></i>
+            </button>
+            <button class="w-12 h-12 bg-green-500 text-white rounded-full hover:bg-green-600 transition-all hover:-translate-y-1">
+              <i class="fa-brands fa-whatsapp"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Info -->
+      <div class="text-center mt-6 text-gray-600">
+        <p>Butuh bantuan? <a href="#" class="text-primary font-semibold hover:underline">Hubungi Customer Service</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Load booking data
+    function loadBookingData() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const bookingId = urlParams.get('bookingId');
+
+      if (!bookingId) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+
+      // Get booking from localStorage
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      const booking = bookings.find(b => b.id === bookingId);
+
+      if (!booking) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+
+      // Display booking details
+      document.getElementById('bookingId').textContent = booking.id.slice(0, 8).toUpperCase();
+      document.getElementById('bookingPantai').textContent = booking.pantai;
+      document.getElementById('bookingTanggal').textContent = formatDate(booking.tanggal);
+      document.getElementById('bookingJumlah').textContent = `${booking.jumlah} orang`;
+      document.getElementById('bookingPayment').textContent = getPaymentMethodName(booking.paymentMethod);
+      document.getElementById('bookingTotal').textContent = formatCurrency(booking.paymentAmount);
+    }
+
+    function formatDate(dateString) {
+      const options = { year: 'numeric', month: 'long', day: 'numeric' };
+      return new Date(dateString).toLocaleDateString('id-ID', options);
+    }
+
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+      }).format(amount);
+    }
+
+    function getPaymentMethodName(method) {
+      const names = {
+        'qris': 'QRIS',
+        'gopay': 'GoPay',
+        'ovo': 'OVO',
+        'dana': 'DANA',
+        'bca': 'BCA Virtual Account',
+        'mandiri': 'Mandiri Virtual Account',
+        'bni': 'BNI Virtual Account',
+        'bri': 'BRI Virtual Account',
+        'credit-card': 'Kartu Kredit/Debit'
+      };
+      return names[method] || method;
+    }
+
+    function downloadReceipt() {
+      alert('Fitur download bukti pembayaran akan segera tersedia!');
+    }
+
+    // Confetti animation
+    function createConfetti() {
+      const container = document.getElementById('confetti-container');
+      const colors = ['#4fc7fa', '#3ab3e6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 3 + 's';
+        confetti.style.animation = `fall ${3 + Math.random() * 2}s linear forwards`;
+        container.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+
+    // Add confetti animation CSS
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadBookingData();
+      createConfetti();
+    });
+  </script>
+</body>
+</html>

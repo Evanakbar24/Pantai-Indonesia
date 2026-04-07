@@ -1,0 +1,1329 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "poppins", sans-serif;
+  scroll-padding-top: 90px;
+}
+
+header {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("../../assets/img/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.navbar {
+  padding: 10px 0;
+  position: fixed;
+  width: 100%;
+  transition: all 0.1s ease;
+  z-index: 9999;
+}
+
+.navbar.scrolling-active {
+  background-color: #238ebc;
+}
+
+.container {
+  width: 80%;
+  margin-inline: auto;
+}
+
+.box-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.box-navbar .logo {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.box-navbar .menu {
+  display: flex;
+  gap: 50px;
+}
+
+.box-navbar .menu li {
+  list-style: none;
+}
+.box-navbar .menu li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    border-bottom 0.3s;
+}
+
+.box-navbar .menu li a:hover {
+  border-bottom: 3px solid #4fc7fa;
+}
+
+.menu-bar {
+  display: none !important;
+  font-size: 25px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Auth Buttons in Navbar */
+.auth-buttons {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.btn-login,
+.btn-register,
+.btn-dashboard {
+  padding: 8px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.btn-login {
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  background: transparent;
+}
+
+.btn-login:hover {
+  background: #ffffff;
+  color: #4fc7fa;
+}
+
+.btn-register {
+  background: #ffffff;
+  color: #4fc7fa;
+  border: 2px solid #ffffff;
+}
+
+.btn-register:hover {
+  background: transparent;
+  color: #ffffff;
+}
+
+.btn-dashboard {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.btn-dashboard:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero .box-hero {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 1fr;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero .box-hero .box:nth-child(1) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  color: #ffffff;
+}
+
+.hero .box-hero .box:nth-child(1) h1 {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.hero .box-hero .box:nth-child(1) .btn-hero {
+  display: inline-block;
+  width: fit-content;
+  padding: 10px 25px;
+  background-color: #4fc7fa;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 5px;
+  transition:
+    transform 0.5s ease-in-out,
+    box-shadow 0.5s;
+}
+.hero .box-hero .box:nth-child(1) .btn-hero:hover {
+  background-color: #238ebc;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+}
+.hero .box-hero .box:nth-child(1) p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.hero .box-hero .box:nth-child(2) img {
+  width: 90%;
+  top: 50%;
+}
+
+/* Service */
+.service {
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+  width: 100%;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efek dekoratif background */
+.service::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(79, 199, 250, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.service::after {
+  content: "";
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(79, 199, 250, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.service-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-header h1 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+
+.service-header h1::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #4fc7fa 0%, #3ab3e6 100%);
+  border-radius: 2px;
+}
+
+.service-header p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  margin-top: 25px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.service .box-service {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.service .box-service .box {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+/* Efek gradient saat hover */
+.service .box-service .box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #4fc7fa 0%, #3ab3e6 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.service .box-service .box:hover::before {
+  opacity: 0.05;
+}
+
+.service .box-service .box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(79, 199, 250, 0.25);
+  border-color: #4fc7fa;
+}
+
+/* Wrapper icon dengan background lingkaran */
+.service .box-service .box .icon-wrapper {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #4fc7fa 0%, #3ab3e6 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.service .box-service .box:hover .icon-wrapper {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 10px 25px rgba(79, 199, 250, 0.4);
+}
+
+.service .box-service .box i {
+  font-size: 35px;
+  color: #ffffff;
+  margin: 0;
+  transition: transform 0.3s ease;
+}
+
+.service .box-service .box:hover i {
+  transform: scale(1.1);
+}
+
+.service .box-service .box h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #2c3e50;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.service .box-service .box:hover h4 {
+  color: #4fc7fa;
+}
+
+.service .box-service .box p {
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #7f8c8d;
+  position: relative;
+  z-index: 1;
+}
+/* Service */
+
+/* Pantai */
+.pantai {
+  width: 100%;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+}
+.pantai h1 {
+  padding-top: 50px;
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 700;
+  position: relative;
+  text-align: center;
+}
+
+.pantai h1::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #4fc7fa 0%, #3ab3e6 100%);
+  border-radius: 2px;
+}
+
+.pantai p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  margin-top: 25px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.pantai .box-pantai {
+  padding: 60px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  row-gap: 30px;
+}
+
+.pantai .box-pantai .box {
+  background-color: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.pantai .box-pantai .box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+}
+
+.pantai .box-pantai .box h4 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.pantai .box-pantai .box p {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.pantai .box-pantai .box .btn-card {
+  display: inline-block;
+  width: fit-content;
+  padding: 10px 25px;
+  background-color: #4fc7fa;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 5px;
+  transition:
+    transform 0.5s ease-in-out,
+    box-shadow 0.5s;
+}
+.pantai .box-pantai .box .btn-card:hover {
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+}
+
+.pantai .box-pantai .box img {
+  width: 100%;
+  height: 200px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+/* Pantai */
+
+/* FAQ */
+.faq {
+  padding: 80px 0;
+  background-color: #efefef;
+}
+
+.faq .container {
+  max-width: 900px;
+}
+
+.faq h1 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 700;
+  position: relative;
+  text-align: center;
+}
+
+.faq h1::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #4fc7fa 0%, #3ab3e6 100%);
+  border-radius: 2px;
+}
+
+.faq p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  margin-top: 25px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.faq-list {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.faq-pertanyaan {
+  width: 100%;
+  padding: 16px 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.faq-jawaban {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 18px;
+}
+
+.faq-jawaban p {
+  margin: 0;
+  padding: 0 0 16px;
+  color: #444;
+  line-height: 1.6;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq-item.active .faq-jawaban {
+  max-height: 200px;
+}
+
+.faq-item.active .icon {
+  transform: rotate(45deg);
+}
+
+.icon {
+  font-size: 22px;
+  transition: 0.3s;
+}
+/* FAQ */
+
+/* Section Booking */
+.booking-section {
+  background-color: #ffffff;
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.booking-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.booking-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.booking-header h2 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  font-weight: 700;
+  position: relative;
+  text-align: center;
+}
+
+.booking-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #4fc7fa 0%, #3ab3e6 100%);
+  border-radius: 2px;
+}
+
+.booking-header p {
+  font-size: 1.1rem;
+  color: #7f8c8d;
+  margin-top: 25px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.booking-form {
+  background: #f8f9fa;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #4fc7fa;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #4fc7fa 0%, #3ab3e6 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(79, 199, 250, 0.4);
+}
+
+/* Footer dengan Gradient */
+.footer {
+  background: linear-gradient(135deg, #4fc7fa 0%, #2ba3d4 50%, #1e8bbd 100%);
+  color: white;
+  padding: 60px 20px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efek ombak dekoratif */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.footer-section p,
+.footer-section ul {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  transition: all 0.3s;
+  display: inline-block;
+}
+
+.footer-section ul li a:hover {
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.social-links a:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.95);
+  position: relative;
+  z-index: 1;
+}
+
+/*********************/
+/**** Media Query ****/
+/*********************/
+
+/* Tablet Large - 1220px */
+@media screen and (max-width: 1220px) {
+  .container {
+    width: 85%;
+  }
+
+  .hero .box-hero {
+    gap: 40px;
+  }
+  .hero .box-hero .box:nth-child(1) h1 {
+    font-size: 35px;
+  }
+  .hero .box-hero .box:nth-child(1) p {
+    font-size: 14px;
+  }
+  .hero .box-hero .box:nth-child(1) .btn-hero {
+    font-size: 16px;
+    padding: 8px 20px;
+  }
+}
+
+/* Tablet - 992px */
+@media screen and (max-width: 992px) {
+  .container {
+    width: 90%;
+  }
+
+  .menu-bar {
+    display: block !important;
+  }
+
+  .navbar .box-navbar .menu {
+    position: absolute;
+    flex-direction: column;
+    width: 100%;
+    height: 250px;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    top: 70px;
+    right: 50%;
+    transform: translateX(50%);
+    opacity: 0;
+    transition: all 0.5s ease;
+  }
+
+  .navbar .box-navbar .menu.menu-active {
+    opacity: 1;
+    top: 90px;
+    border-top: 1px solid #ffffff;
+    background-color: #238ebc;
+  }
+
+  /* Hero */
+  .hero .box-hero {
+    gap: 40px;
+  }
+  .hero .box-hero .box:nth-child(1) h1 {
+    font-size: 30px;
+  }
+  .hero .box-hero .box:nth-child(1) p {
+    font-size: 14px;
+  }
+  .hero .box-hero .box:nth-child(1) .btn-hero {
+    font-size: 16px;
+    padding: 8px 18px;
+  }
+
+  /* Service */
+  .service {
+    padding: 60px 0;
+  }
+
+  .service-header h1 {
+    font-size: 2rem;
+  }
+
+  .service-header p {
+    font-size: 1rem;
+  }
+
+  .service .box-service {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .service .box-service .box {
+    padding: 30px 20px;
+  }
+
+  .service .box-service .box .icon-wrapper {
+    width: 70px;
+    height: 70px;
+  }
+
+  .service .box-service .box i {
+    font-size: 30px;
+  }
+
+  /* Pantai */
+  .pantai {
+    padding: 60px 0;
+  }
+
+  .pantai h1 {
+    font-size: 2rem;
+    padding-top: 30px;
+  }
+
+  .pantai p {
+    font-size: 1rem;
+  }
+
+  .pantai .box-pantai {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 40px 0;
+    gap: 25px;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 60px 0;
+  }
+
+  .faq h1 {
+    font-size: 2rem;
+  }
+
+  .faq p {
+    font-size: 1rem;
+  }
+
+  .faq .container {
+    width: 90%;
+  }
+
+  .faq-pertanyaan {
+    font-size: 15px;
+    padding: 14px 16px;
+  }
+
+  /* Booking */
+  .booking-section {
+    padding: 60px 20px;
+  }
+
+  .booking-header h2 {
+    font-size: 2rem;
+  }
+
+  .booking-header p {
+    font-size: 1rem;
+  }
+
+  .booking-form {
+    padding: 35px;
+  }
+}
+
+/* Mobile Large - 768px */
+@media screen and (max-width: 768px) {
+  .container {
+    width: 90%;
+  }
+
+  /* Navbar */
+  .box-navbar .logo {
+    font-size: 12px;
+  }
+
+  /* Hero */
+  .hero .box-hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero .box-hero .box:nth-child(1) {
+    order: 2;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero .box-hero .box:nth-child(2) {
+    order: 1;
+    text-align: center;
+  }
+
+  .hero .box-hero .box:nth-child(1) h1 {
+    font-size: 28px;
+  }
+
+  .hero .box-hero .box:nth-child(1) p {
+    font-size: 14px;
+  }
+
+  .hero .box-hero .box:nth-child(1) .btn-hero {
+    font-size: 14px;
+    padding: 8px 18px;
+    margin: 0 auto;
+  }
+
+  .hero .box-hero .box:nth-child(2) img {
+    width: 80%;
+  }
+
+  /* Service */
+  .service {
+    padding: 50px 0;
+  }
+
+  .service-header {
+    margin-bottom: 40px;
+  }
+
+  .service-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .service-header p {
+    font-size: 0.95rem;
+    margin-top: 20px;
+  }
+
+  .service .box-service {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service .box-service .box {
+    padding: 30px 25px;
+  }
+
+  /* Pantai */
+  .pantai {
+    padding: 50px 0;
+  }
+
+  .pantai h1 {
+    font-size: 1.8rem;
+    padding-top: 20px;
+  }
+
+  .pantai p {
+    font-size: 0.95rem;
+    margin-top: 20px;
+  }
+
+  .pantai .box-pantai {
+    grid-template-columns: 1fr;
+    padding: 30px 0;
+    gap: 20px;
+  }
+
+  .pantai .box-pantai .box img {
+    height: 180px;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 50px 0;
+  }
+
+  .faq h1 {
+    font-size: 1.8rem;
+  }
+
+  .faq p {
+    font-size: 0.95rem;
+    margin-top: 20px;
+  }
+
+  .faq-pertanyaan {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+
+  .faq-jawaban p {
+    font-size: 14px;
+  }
+
+  /* Booking */
+  .booking-section {
+    padding: 50px 15px;
+  }
+
+  .booking-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .booking-header p {
+    font-size: 0.95rem;
+  }
+
+  .booking-form {
+    padding: 25px 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 0.95rem;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 50px 15px 20px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-section h3 {
+    font-size: 1.3rem;
+  }
+
+  .footer-section p,
+  .footer-section ul {
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile Medium - 576px */
+@media screen and (max-width: 576px) {
+  .container {
+    width: 92%;
+  }
+
+  /* Navbar */
+  .box-navbar .logo {
+    font-size: 11px;
+  }
+
+  .box-navbar .menu li a {
+    font-size: 16px;
+  }
+
+  /* Hero */
+  .hero .box-hero .box:nth-child(1) h1 {
+    font-size: 24px;
+  }
+
+  .hero .box-hero .box:nth-child(1) p {
+    font-size: 13px;
+  }
+
+  .hero .box-hero .box:nth-child(1) .btn-hero {
+    font-size: 13px;
+    padding: 7px 15px;
+  }
+
+  .hero .box-hero .box:nth-child(2) img {
+    width: 90%;
+  }
+
+  /* Service */
+  .service {
+    padding: 40px 0;
+  }
+
+  .service-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .service-header p {
+    font-size: 0.9rem;
+  }
+
+  .service .box-service .box {
+    padding: 25px 20px;
+  }
+
+  .service .box-service .box .icon-wrapper {
+    width: 65px;
+    height: 65px;
+  }
+
+  .service .box-service .box i {
+    font-size: 28px;
+  }
+
+  .service .box-service .box h4 {
+    font-size: 1.1rem;
+  }
+
+  .service .box-service .box p {
+    font-size: 0.9rem;
+  }
+
+  /* Pantai */
+  .pantai {
+    padding: 40px 0;
+  }
+
+  .pantai h1 {
+    font-size: 1.6rem;
+  }
+
+  .pantai p {
+    font-size: 0.9rem;
+  }
+
+  .pantai .box-pantai {
+    padding: 25px 0;
+  }
+
+  .pantai .box-pantai .box h4 {
+    font-size: 18px;
+  }
+
+  .pantai .box-pantai .box p {
+    font-size: 14px;
+  }
+
+  .pantai .box-pantai .box img {
+    height: 160px;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 40px 0;
+  }
+
+  .faq h1 {
+    font-size: 1.6rem;
+  }
+
+  .faq p {
+    font-size: 0.9rem;
+  }
+
+  /* Booking */
+  .booking-section {
+    padding: 40px 10px;
+  }
+
+  .booking-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .booking-header p {
+    font-size: 0.9rem;
+  }
+
+  .booking-form {
+    padding: 20px 15px;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
+
+  .submit-btn {
+    font-size: 0.95rem;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 40px 10px 15px;
+  }
+
+  .footer-section h3 {
+    font-size: 1.2rem;
+  }
+
+  .footer-section p,
+  .footer-section ul {
+    font-size: 0.85rem;
+  }
+
+  .social-links a {
+    width: 35px;
+    height: 35px;
+    font-size: 14px;
+  }
+
+  .footer-bottom {
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile Small - 420px */
+@media screen and (max-width: 420px) {
+  .container {
+    width: 95%;
+  }
+
+  /* Hero */
+  .hero .box-hero .box:nth-child(1) h1 {
+    font-size: 22px;
+  }
+
+  .hero .box-hero .box:nth-child(1) p {
+    font-size: 12px;
+  }
+
+  /* Service */
+  .service-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .service .box-service .box {
+    padding: 20px 15px;
+  }
+
+  /* Pantai */
+  .pantai h1 {
+    font-size: 1.4rem;
+  }
+
+  .pantai .box-pantai .box img {
+    height: 140px;
+  }
+
+  /* FAQ */
+  .faq h1 {
+    font-size: 1.4rem;
+  }
+
+  /* Booking */
+  .booking-header h2 {
+    font-size: 1.4rem;
+  }
+}
